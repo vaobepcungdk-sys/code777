@@ -4,7 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <!-- ===== CHẾ ĐỘ APP (PWA / iOS standalone) =====
+         Thêm game vào Màn hình chính: mở ra full màn hình như app thật,
+         không còn thanh địa chỉ Safari. iOS đọc các thẻ apple-* dưới đây;
+         Android/Chrome đọc manifest. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Code 777" />
+    <meta name="theme-color" content="#6d060c" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#42030a" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="assets/apple-touch-icon-167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/apple-touch-icon-152.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/apple-touch-icon-120.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <!-- Ảnh khởi động khi mở từ Màn hình chính (khớp từng cỡ máy iPhone phổ biến) -->
+    <link rel="apple-touch-startup-image" href="assets/splash-750x1334.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" />
+    <link rel="apple-touch-startup-image" href="assets/splash-828x1792.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" />
+    <link rel="apple-touch-startup-image" href="assets/splash-1125x2436.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" />
+    <link rel="apple-touch-startup-image" href="assets/splash-1170x2532.jpg" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+    <link rel="apple-touch-startup-image" href="assets/splash-1179x2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+    <link rel="apple-touch-startup-image" href="assets/splash-1290x2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+    <link rel="apple-touch-startup-image" href="assets/splash-1320x2868.jpg" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3)" />
     <title>Code 777</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +66,30 @@
           radial-gradient(120% 60% at 50% -10%, rgba(255,120,110,.35), transparent 60%),
           radial-gradient(90% 90% at 50% 115%, rgba(0,0,0,.5), transparent 55%),
           linear-gradient(180deg, var(--red-deep) 0%, var(--red-mid) 42%, var(--red-dark) 78%, var(--red-deep) 100%);
-        background-attachment: fixed; min-height:100vh;
+        background-attachment: fixed; min-height:100vh; min-height:100dvh;
+      }
+      /* ===== CHẾ ĐỘ APP: khi mở từ icon Màn hình chính (standalone) =====
+         Thanh trạng thái trong suốt đè lên nền đỏ: chừa khoảng an toàn phía trên
+         cho tai thỏ / Dynamic Island, và khoá kéo-làm-mới + chọn chữ kiểu app. */
+      html.standalone .wrap{ padding-top:max(14px, env(safe-area-inset-top)); }
+      html.standalone body{ -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+      html.standalone input, html.standalone textarea{ -webkit-user-select:text; user-select:text; }
+      /* Thẻ hướng dẫn cài app (chỉ hiện khi CHƯA cài, xem JS ở cuối trang) */
+      .install-card{
+        display:flex; gap:14px; align-items:flex-start; margin-top:18px;
+        background:var(--panel); border:1.5px solid var(--gold-lo); border-radius:18px;
+        box-shadow:var(--shadow); padding:16px 18px;
+      }
+      .install-card img{ width:58px; height:58px; border-radius:14px; flex:none; box-shadow:0 4px 10px rgba(0,0,0,.35); }
+      .install-card .ic-txt{ flex:1; min-width:0; }
+      .install-card h2{ font-size:16.5px; font-weight:900; line-height:1.35; }
+      .install-card p{ font-size:13.5px; line-height:1.6; margin:6px 0 0; }
+      .install-card ol{ margin:8px 0 0; padding-left:20px; font-size:13.5px; line-height:1.65; }
+      .install-card .ic-note{ margin-top:8px; font-size:12.5px; font-weight:700; color:var(--red-dark); line-height:1.55; }
+      @media (prefers-color-scheme: dark){ .install-card .ic-note{ color:#ff9d94; } }
+      .install-card .ic-close{
+        flex:none; border:1.5px solid var(--panel-line); background:var(--paper); color:var(--ink);
+        border-radius:10px; font-weight:800; font-size:13px; padding:8px 12px;
       }
       .wrap{ max-width:1060px; margin:0 auto; padding:14px 14px 110px; }
       h1,h2,h3{ margin:0; }
@@ -553,6 +601,27 @@
       </div>
       <p class="logo-sub">Designed by Robert Abbott &amp; Alex Randolph</p>
       <div class="anniv">30TH ANNIVERSARY LIMITED EDITION</div>
+
+      <!-- Thẻ cài app: JS cuối trang chỉ hiện thẻ này khi game CHƯA được cài ra Màn hình chính -->
+      <div class="install-card hidden" id="installCard">
+        <img src="assets/apple-touch-icon.png" alt="Icon Code 777" />
+        <div class="ic-txt">
+          <h2>📲 Cài Code 777 như app trên iPhone</h2>
+          <p>Cài xong, bấm icon <b>Code 777</b> ngoài màn hình chính là chơi <b>full màn hình như app thật</b> — không còn thanh địa chỉ Safari, mở nhanh và mất mạng vẫn mở được.</p>
+          <ol id="installStepsIos">
+            <li>Mở game này bằng <b>Safari</b></li>
+            <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới Safari</li>
+            <li>Kéo xuống, chọn <b>“Thêm vào Màn hình chính”</b> rồi bấm <b>Thêm</b></li>
+          </ol>
+          <ol id="installStepsOther" class="hidden">
+            <li>Bấm nút <b>⋮</b> (menu) của trình duyệt</li>
+            <li>Chọn <b>“Cài đặt ứng dụng”</b> / <b>“Thêm vào Màn hình chính”</b></li>
+            <li>Bấm <b>Cài đặt</b> — icon Code 777 sẽ hiện ngoài màn hình chính</li>
+          </ol>
+          <p class="ic-note">Đã từng thêm icon Code 777 trước đây mà mở ra vẫn thấy thanh Safari? Hãy xoá icon cũ ngoài màn hình đi rồi thêm lại theo 3 bước trên — iPhone chỉ nhận chế độ app ở lần thêm mới.</p>
+        </div>
+        <button class="ic-close" id="btnHideInstall" aria-label="Ẩn hướng dẫn cài app">Ẩn</button>
+      </div>
 
       <div class="card">
         <h2>Thiết lập ván chơi với máy</h2>
@@ -4197,6 +4266,46 @@
       if(window.SFX) SFX.play('draw');
       renderTutStep();
     });
+    </script>
+    <script>
+    /* ============ CHẾ ĐỘ APP (PWA / iOS standalone) ============ */
+    (function(){
+      var isStandalone = (window.navigator.standalone === true) ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if(isStandalone) document.documentElement.classList.add('standalone');
+
+      /* Chặn pinch-zoom kiểu app trên iOS (Safari bỏ qua user-scalable=no) */
+      document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, { passive:false });
+      document.addEventListener('gesturechange', function(e){ e.preventDefault(); }, { passive:false });
+      /* Chạm đúp đã được xử lý bằng touch-action: manipulation ở CSS —
+         không chặn touchend ở đây để tránh nuốt cú chạm nhanh thứ hai khi chơi. */
+
+      /* Service worker: cache vỏ game để mở nhanh + chơi offline (chỉ khi chạy http/https) */
+      if('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)){
+        window.addEventListener('load', function(){
+          navigator.serviceWorker.register('sw.js').catch(function(){ /* không có SW vẫn chơi bình thường */ });
+        });
+      }
+
+      /* Thẻ hướng dẫn cài app: chỉ hiện khi CHƯA chạy ở chế độ app.
+         Đã bấm Ẩn thì trong phiên này không hiện lại; lần mở sau vẫn nhắc
+         cho tới khi cài thật (lúc đó standalone tự ẩn vĩnh viễn). */
+      var card = document.getElementById('installCard');
+      if(card && !isStandalone){
+        var ua = navigator.userAgent || '';
+        var isIOS = /iphone|ipad|ipod/i.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if(!isIOS){
+          var iosSteps = document.getElementById('installStepsIos');
+          var otherSteps = document.getElementById('installStepsOther');
+          if(iosSteps) iosSteps.classList.add('hidden');
+          if(otherSteps) otherSteps.classList.remove('hidden');
+        }
+        card.classList.remove('hidden');
+        var hideBtn = document.getElementById('btnHideInstall');
+        if(hideBtn) hideBtn.addEventListener('click', function(){ card.classList.add('hidden'); });
+      }
+    })();
     </script>
   </body>
 </html>
